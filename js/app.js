@@ -132,7 +132,7 @@
       .map((svc) => {
         const title = pick(svc, "title");
         const badge = pick(svc, "badge");
-        const subText = state.lang === "bm" ? pick(svc, "desc") : svc.subBilingual;
+        const subText = pick(svc, "desc");
         return `
           <article class="service-card reveal-up is-visible" tabindex="0" role="button" data-filter-cat="${esc(svc.filterCat)}" data-service-name="${esc(svc.titleEn)}" aria-label="${esc(title)}">
             <div class="service-thumb">
@@ -203,7 +203,7 @@
         const isActive = idx === state.processIdx;
         const isFinal = idx === steps.length - 1;
         const title = pick(step, "title");
-        const sub = state.lang === "bm" ? step.subAlt : step.subBilingual;
+        const sub = pick(step, "sub");
         const btnHtml = `
           <button type="button" class="p-step-btn ${isActive ? "active" : ""} ${isFinal ? "step-final" : ""}" role="tab" aria-selected="${isActive}" data-step-idx="${idx}">
             <span class="p-step-icon" aria-hidden="true">${STEP_ICONS[idx] || STEP_ICONS[0]}</span>
@@ -247,7 +247,7 @@
     }
     if (title) {
       const mainTitle = pick(step, "title");
-      const subLabel = state.lang === "bm" ? step.subAlt : step.subBilingual;
+      const subLabel = pick(step, "sub");
       title.textContent = `${mainTitle} — ${subLabel}`;
     }
     if (desc) {
@@ -430,7 +430,7 @@
       title.textContent = pick(item, "title");
     }
     if (sub) {
-      sub.textContent = `${pick(item, "groupName")} • Ferro Advertising Puchong`;
+      sub.textContent = `${pick(item, "groupName")} • ${t("lightbox.workshopTag") || "Ferro Advertising"}`;
     }
   }
 

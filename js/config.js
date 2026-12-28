@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * SITE CONFIGURATION & BILINGUAL DICTIONARY (EN / BM) — FERRO ADVERTISING
+ * SITE CONFIGURATION & STRICT SINGLE-LANGUAGE DICTIONARY (EN / BM)
  * ============================================================================
  */
 window.SITE_CONFIG = {
@@ -8,7 +8,6 @@ window.SITE_CONFIG = {
     name: "Ferro Advertising",
     shortName: "FERRO",
     subName: "ADVERTISING",
-    tagline: "SIGNAGE • DESIGN • FABRICATION",
   },
   contact: {
     email: "ferrostudio2@gmail.com",
@@ -41,6 +40,7 @@ window.SITE_CONFIG = {
   i18n: {
     en: {
       pageTitle: "Ferro Advertising — We Make Signs That Get Noticed | Puchong, Selangor",
+      brandTagline: "SIGNAGE • DESIGN • FABRICATION",
       nav: {
         home: "Home",
         services: "Services",
@@ -55,16 +55,20 @@ window.SITE_CONFIG = {
         titleHi1: "Signs",
         titleMid: "That Get ",
         titleHi2: "Noticed",
-        subHeadline: "Kami Buatkan Papan Tanda Yang Menonjol & Menarik Perhatian.",
+        subHeadline:
+          "Custom commercial, architectural, and residential signage crafted in-house from start to finish.",
         step1: "Design",
         step2: "Fabrication",
         step3: "Installation",
-        stepSub: "Reka Bentuk • Fabrikasi • Pemasangan",
+        stepSub: "In-House Workshop • Weatherproof Materials • Certified Crew",
+        mpSub1: "3D Mockup",
+        mpSub2: "In-House",
+        mpSub3: "On-Site",
         ctaPrimary: "Contact Us",
         ctaWhatsapp: "WhatsApp Us",
-        bilingualTitle: "EN / Malay Bilingual Service",
-        bilingualSub: "Perkhidmatan DwiBahasa • Klik untuk BM",
-        trustText: "Trusted by 500+ businesses in Klang Valley",
+        bilingualTitle: "Language: English",
+        bilingualSub: "Click here to switch to Malay",
+        trustText: "Trusted by 500+ businesses across Klang Valley",
         coverageText: "Puchong • Kuala Lumpur • Selangor",
         floatTitle: "3D Box Up",
         floatList: "• LED Light Box • Road Sign",
@@ -72,20 +76,20 @@ window.SITE_CONFIG = {
       },
       services: {
         title: "Our Signage Services",
-        sub: "Perkhidmatan Papan Tanda Kami — Custom-built in our Bandar Bukit Puchong workshop",
+        sub: "Custom-designed and fabricated in our Bandar Bukit Puchong workshop for businesses, buildings, and residences.",
         viewAll: "View Full Gallery",
       },
       process: {
         eyebrow: "OUR WORK PROCESS",
         title: "From Design to Installation — Done Right",
         sub: "Design → Fabrication → Installation handled completely in-house by our Puchong team.",
-        stepHint: "Click any step above to preview real workshop & installation work",
+        stepHint: "Click any step above to preview real workshop and installation photos",
         viewFolderBtn: "View Category Photos",
       },
       gallery: {
         eyebrow: "REAL PROJECT PORTFOLIO",
         title: "Real Signage Projects by Category",
-        sub: "Browse actual photos organized from our project folders — 3D Box Up, LED Light Box, Residential Apartment Signage, Road Sign, Mall, Building, Production, Installation & Maintenance.",
+        sub: "Browse actual project photos organized by category — 3D Box Up, LED Light Box, Residential Apartment Signage, Road Sign, Mall, Building, Fabrication, Installation & Maintenance.",
         allFilter: "All Projects",
         resAll: "All Residence Signs",
         resMain: "Main Tower Sign",
@@ -100,41 +104,44 @@ window.SITE_CONFIG = {
       },
       ctaBanner: {
         title: "Have a project in mind?",
-        sub: "Ada projek papan tanda? Hubungi Kelvin atau Billy terus melalui WhatsApp.",
+        sub: "Speak directly with Kelvin or Billy on WhatsApp for fast assistance.",
       },
       contact: {
         eyebrow: "CONTACT US",
         title: "Talk Directly to Kelvin or Billy",
         sub: "Reach out via WhatsApp, email, or visit our signage workshop in Bandar Bukit Puchong, Selangor.",
         directTitle: "Direct WhatsApp & Email",
-        waNote: "Tap either number to chat directly with our team on WhatsApp:",
+        waNote: "Tap either number below to chat directly with our team on WhatsApp:",
         emailLabel: "Email Address",
         workshopTitle: "Workshop & Office Location",
         workshopNote: "In-house design, metal fabrication & LED assembly facility:",
         addressLabel: "Workshop & Office Address",
         openMap: "Open in Google Maps",
         hoursLabel: "Working Hours",
-        hoursValue: "Mon – Sat: 9:00 AM – 6:00 PM",
+        hoursValue: "Monday – Saturday: 9:00 AM – 6:00 PM",
         areaLabel: "Service Coverage",
         areaValue: "Puchong • Kuala Lumpur • Selangor & Nationwide",
       },
       footer: {
         procTop: "Design • Fabrication • Installation",
-        procBot: "Reka Bentuk • Fabrikasi • Pemasangan",
+        procBot: "In-House Signage Workshop in Puchong, Selangor",
         rights: "All rights reserved.",
       },
       lightbox: {
         close: "Close",
+        workshopTag: "Ferro Advertising • Puchong, Selangor",
       },
       floatWa: {
         header: "Chat with Ferro Advertising",
-        sub: "Fast reply on WhatsApp (EN / BM)",
+        sub: "Fast reply on WhatsApp",
+        chatBtn: "Chat →",
       },
       whatsappGreeting:
         "Hi Ferro Advertising! I would like to inquire about signage services.",
     },
     bm: {
       pageTitle: "Ferro Advertising — Kami Buatkan Papan Tanda Yang Menonjol | Puchong, Selangor",
+      brandTagline: "PAPAN TANDA • REKA BENTUK • FABRIKASI",
       nav: {
         home: "Utama",
         services: "Perkhidmatan",
@@ -149,37 +156,41 @@ window.SITE_CONFIG = {
         titleHi1: "Papan Tanda",
         titleMid: "Yang ",
         titleHi2: "Menonjol",
-        subHeadline: "We Make Signs That Get Noticed — Custom Design, Fabrication & Installation.",
+        subHeadline:
+          "Pakar papan tanda komersial, bangunan dan residensi yang dihasilkan sepenuhnya di kilang kami dari awal hingga siap.",
         step1: "Reka Bentuk",
         step2: "Fabrikasi",
         step3: "Pemasangan",
-        stepSub: "Design • Fabrication • Installation",
+        stepSub: "Kilang Sendiri • Bahan Tahan Cuaca • Pasukan Bertauliah",
+        mpSub1: "Lakaran 3D",
+        mpSub2: "Kilang Sendiri",
+        mpSub3: "Di Tapak",
         ctaPrimary: "Hubungi Kami",
         ctaWhatsapp: "WhatsApp Kami",
-        bilingualTitle: "Perkhidmatan DwiBahasa (BM / EN)",
-        bilingualSub: "Bilingual Service • Click for English",
-        trustText: "Dipercayai oleh 500+ perniagaan di Lembah Klang",
+        bilingualTitle: "Bahasa: Bahasa Melayu",
+        bilingualSub: "Klik di sini untuk tukar bahasa",
+        trustText: "Dipercayai oleh 500+ perniagaan di seluruh Lembah Klang",
         coverageText: "Puchong • Kuala Lumpur • Selangor",
         floatTitle: "Huruf Timbul 3D",
-        floatList: "• Kotak Cahaya LED • Papan Jalan",
+        floatList: "• Kotak Cahaya LED • Papan Tanda Jalan",
         floatSub: "Penyelesaian Papan Tanda Tersuai",
       },
       services: {
         title: "Perkhidmatan Papan Tanda Kami",
-        sub: "Our Signage Services — Dihasilkan terus dari kilang kami di Bandar Bukit Puchong",
+        sub: "Direka bentuk dan dihasilkan terus dari kilang kami di Bandar Bukit Puchong untuk perniagaan, bangunan dan kediaman.",
         viewAll: "Lihat Semua Galeri",
       },
       process: {
         eyebrow: "PROSES KERJA KAMI",
         title: "Dari Reka Bentuk Hingga Pemasangan",
         sub: "Reka Bentuk → Fabrikasi → Pemasangan diuruskan sepenuhnya oleh pasukan dalaman kami di Puchong.",
-        stepHint: "Klik mana-mana langkah di atas untuk melihat foto sebenar kilang & pemasangan",
+        stepHint: "Klik mana-mana langkah di atas untuk melihat foto sebenar kilang dan pemasangan",
         viewFolderBtn: "Lihat Foto Kategori",
       },
       gallery: {
         eyebrow: "PORTFOLIO PROJEK SEBENAR",
         title: "Foto Projek Papan Tanda Mengikut Kategori",
-        sub: "Layari gambar kerja sebenar mengikut folder kategori — 3D Box Up, Kotak Cahaya LED, Pangsapuri & Residensi, Papan Jalan, Mall, Bangunan, Kilang, Pemasangan & Penyelenggaraan.",
+        sub: "Layari gambar kerja sebenar mengikut kategori — Huruf Timbul 3D, Kotak Cahaya LED, Pangsapuri & Residensi, Papan Tanda Jalan, Pusat Beli-Belah, Bangunan, Fabrikasi, Pemasangan & Penyelenggaraan.",
         allFilter: "Semua Projek",
         resAll: "Semua Papan Residensi",
         resMain: "Logo Utama Menara",
@@ -194,14 +205,14 @@ window.SITE_CONFIG = {
       },
       ctaBanner: {
         title: "Ada projek papan tanda?",
-        sub: "Have a project in mind? Chat directly with Kelvin or Billy on WhatsApp.",
+        sub: "Hubungi terus Kelvin atau Billy melalui WhatsApp untuk bantuan pantas.",
       },
       contact: {
         eyebrow: "HUBUNGI KAMI",
         title: "Hubungi Terus Kelvin atau Billy",
         sub: "Hubungi kami melalui WhatsApp, e-mel, atau kunjungi kilang papan tanda kami di Bandar Bukit Puchong, Selangor.",
         directTitle: "WhatsApp Terus & E-mel",
-        waNote: "Klik mana-mana nombor di bawah untuk terus bersembang di WhatsApp:",
+        waNote: "Klik mana-mana nombor di bawah untuk terus bersembang bersama pasukan kami di WhatsApp:",
         emailLabel: "Alamat E-mel",
         workshopTitle: "Lokasi Kilang & Pejabat",
         workshopNote: "Kemudahan reka bentuk, fabrikasi logam & pemasangan LED dalaman:",
@@ -214,15 +225,17 @@ window.SITE_CONFIG = {
       },
       footer: {
         procTop: "Reka Bentuk • Fabrikasi • Pemasangan",
-        procBot: "Design • Fabrication • Installation",
+        procBot: "Kilang Papan Tanda Dalaman di Puchong, Selangor",
         rights: "Hak cipta terpelihara.",
       },
       lightbox: {
         close: "Tutup",
+        workshopTag: "Ferro Advertising • Puchong, Selangor",
       },
       floatWa: {
         header: "WhatsApp Ferro Advertising",
-        sub: "Balasan pantas (BM / EN)",
+        sub: "Balasan pantas di WhatsApp",
+        chatBtn: "Sembang →",
       },
       whatsappGreeting:
         "Salam Ferro Advertising! Saya ingin bertanya mengenai perkhidmatan papan tanda.",
