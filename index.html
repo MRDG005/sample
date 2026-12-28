@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261228d" />
+  <link rel="stylesheet" href="css/styles.css?v=20261228e" />
 </head>
 <body>
 
@@ -552,19 +552,26 @@
     <div class="lightbox-content">
       <div class="lb-top">
         <div class="lb-meta">
-          <span class="lb-counter" id="lbCounter">1 / 311</span>
+          <span class="lb-counter" id="lbCounter">1 / 263</span>
           <span class="lb-cat" id="lbCat">3D Box Up &amp; LED Light Box</span>
+          <span class="lb-slide-hint" data-i18n="lightbox.slideHint">Swipe or drag left &amp; right</span>
         </div>
         <button type="button" class="lb-close" id="lbClose">
           <span data-i18n="lightbox.close">Close</span> ✕
         </button>
       </div>
 
-      <div class="lb-stage">
+      <div class="lb-stage" id="lbStage">
         <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
-        <img id="lbImg" src="" alt="" />
+        <div class="lb-track" id="lbTrack">
+          <div class="lb-slide"><img id="lbImgPrev" src="" alt="" draggable="false" /></div>
+          <div class="lb-slide"><img id="lbImg" src="" alt="" draggable="false" /></div>
+          <div class="lb-slide"><img id="lbImgNext" src="" alt="" draggable="false" /></div>
+        </div>
         <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
       </div>
+
+      <div class="lb-filmstrip" id="lbFilmstrip" aria-label="Category thumbnails"></div>
 
       <div class="lb-bottom">
         <div>
@@ -578,8 +585,8 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="js/config.js?v=20261228d"></script>
-  <script src="js/gallery-data.js?v=20261228d"></script>
-  <script src="js/app.js?v=20261228d"></script>
+  <script src="js/config.js?v=20261228e"></script>
+  <script src="js/gallery-data.js?v=20261228e"></script>
+  <script src="js/app.js?v=20261228e"></script>
 </body>
 </html>

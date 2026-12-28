@@ -130,6 +130,7 @@ window.SITE_CONFIG = {
       lightbox: {
         close: "Close",
         workshopTag: "Ferro Advertising • Puchong, Selangor",
+        slideHint: "Swipe or drag left & right",
       },
       floatWa: {
         header: "Chat with Ferro Advertising",
@@ -231,6 +232,7 @@ window.SITE_CONFIG = {
       lightbox: {
         close: "Tutup",
         workshopTag: "Ferro Advertising • Puchong, Selangor",
+        slideHint: "Leret atau tarik kiri & kanan",
       },
       floatWa: {
         header: "WhatsApp Ferro Advertising",

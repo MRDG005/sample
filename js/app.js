@@ -388,15 +388,20 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Full-Screen Photo Lightbox
+     5. Full-Screen Sliding Photo Lightbox (Touch Swipe, Mouse Drag & Trackpad)
      ------------------------------------------------------------------------ */
+  let lbAnimating = false;
+  let lbFilmstripCatKey = "";
+
   function openLightbox(index) {
     if (!state.filteredItems.length) return;
     state.lbIndex = (index + state.filteredItems.length) % state.filteredItems.length;
+    lbAnimating = false;
     const modal = $("#lightbox");
     if (!modal) return;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    renderLightboxFilmstrip(true);
     renderLightboxSlide();
   }
 
@@ -404,24 +409,74 @@
     const modal = $("#lightbox");
     if (!modal) return;
     modal.hidden = true;
+    lbAnimating = false;
     document.body.style.overflow = "";
   }
 
+  function renderLightboxFilmstrip(forceRebuild) {
+    const strip = $("#lbFilmstrip");
+    if (!strip) return;
+    const key = `${state.activeCat}:${state.activeSub}:${state.filteredItems.length}`;
+    if (forceRebuild || lbFilmstripCatKey !== key) {
+      lbFilmstripCatKey = key;
+      strip.innerHTML = state.filteredItems
+        .map(
+          (it, idx) => `
+          <button type="button" class="lb-thumb ${idx === state.lbIndex ? "active" : ""}" data-lb-idx="${idx}" aria-label="${esc(pick(it, "title"))}">
+            <img src="${esc(it.src)}" alt="" loading="lazy" draggable="false" />
+          </button>
+        `
+        )
+        .join("");
+    } else {
+      $$(".lb-thumb", strip).forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === state.lbIndex);
+      });
+    }
+
+    const activeThumb = $(`.lb-thumb[data-lb-idx="${state.lbIndex}"]`, strip);
+    if (activeThumb) {
+      const targetLeft = activeThumb.offsetLeft - strip.clientWidth / 2 + activeThumb.clientWidth / 2;
+      strip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
+  }
+
   function renderLightboxSlide() {
-    const item = state.filteredItems[state.lbIndex];
-    if (!item) return;
+    const items = state.filteredItems;
+    const len = items.length;
+    if (!len) return;
+
+    const item = items[state.lbIndex];
+    const prevItem = items[(state.lbIndex - 1 + len) % len];
+    const nextItem = items[(state.lbIndex + 1) % len];
+
+    const track = $("#lbTrack");
+    const imgPrev = $("#lbImgPrev");
     const img = $("#lbImg");
+    const imgNext = $("#lbImgNext");
     const counter = $("#lbCounter");
     const cat = $("#lbCat");
     const title = $("#lbTitle");
     const sub = $("#lbSub");
 
+    if (track) {
+      track.style.transition = "none";
+      track.style.transform = "translate3d(-100%, 0, 0)";
+    }
     if (img) {
       img.src = item.src;
       img.alt = pick(item, "title");
     }
+    if (imgPrev) {
+      imgPrev.src = len > 1 ? prevItem.src : "";
+      imgPrev.alt = "";
+    }
+    if (imgNext) {
+      imgNext.src = len > 1 ? nextItem.src : "";
+      imgNext.alt = "";
+    }
     if (counter) {
-      counter.textContent = `${state.lbIndex + 1} / ${state.filteredItems.length}`;
+      counter.textContent = `${state.lbIndex + 1} / ${len}`;
     }
     if (cat) {
       cat.textContent = pick(item, "groupName");
@@ -432,32 +487,204 @@
     if (sub) {
       sub.textContent = `${pick(item, "groupName")} • ${t("lightbox.workshopTag") || "Ferro Advertising"}`;
     }
+
+    renderLightboxFilmstrip(false);
+  }
+
+  function slideLightboxBy(delta) {
+    const len = state.filteredItems.length;
+    if (len <= 1 || lbAnimating) return;
+    const track = $("#lbTrack");
+    if (!track) {
+      state.lbIndex = (state.lbIndex + delta + len) % len;
+      renderLightboxSlide();
+      return;
+    }
+
+    lbAnimating = true;
+    const targetPct = delta > 0 ? "-200%" : "0%";
+    track.style.transition = "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)";
+    track.style.transform = `translate3d(${targetPct}, 0, 0)`;
+
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      lbAnimating = false;
+      state.lbIndex = (state.lbIndex + delta + len) % len;
+      renderLightboxSlide();
+    };
+
+    track.addEventListener("transitionend", finish, { once: true });
+    setTimeout(finish, 340);
   }
 
   function initLightbox() {
     $("#lbClose")?.addEventListener("click", closeLightbox);
     $("#lbBackdrop")?.addEventListener("click", closeLightbox);
-    $("#lbPrev")?.addEventListener("click", () => {
-      state.lbIndex = (state.lbIndex - 1 + state.filteredItems.length) % state.filteredItems.length;
-      renderLightboxSlide();
-    });
-    $("#lbNext")?.addEventListener("click", () => {
-      state.lbIndex = (state.lbIndex + 1) % state.filteredItems.length;
-      renderLightboxSlide();
-    });
+
+    const prevBtn = $("#lbPrev");
+    const nextBtn = $("#lbNext");
+
+    prevBtn?.addEventListener("pointerdown", (e) => e.stopPropagation());
+    nextBtn?.addEventListener("pointerdown", (e) => e.stopPropagation());
+    prevBtn?.addEventListener("click", () => slideLightboxBy(-1));
+    nextBtn?.addEventListener("click", () => slideLightboxBy(1));
+
+    // Unified Pointer Drag / Touch Swipe on #lbStage
+    const stage = $("#lbStage");
+    const track = $("#lbTrack");
+
+    if (stage && track) {
+      let dragging = false;
+      let pointerId = null;
+      let startX = 0;
+      let startY = 0;
+      let lastDx = 0;
+      let startTime = 0;
+      let axisLocked = ""; // "" | "x" | "y"
+
+      stage.addEventListener("pointerdown", (e) => {
+        if (lbAnimating || state.filteredItems.length <= 1) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target.closest(".lb-nav")) return;
+
+        dragging = true;
+        pointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        lastDx = 0;
+        startTime = performance.now();
+        axisLocked = "";
+        stage.classList.add("is-dragging");
+        track.style.transition = "none";
+        try {
+          stage.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore synthetic pointer events without capture support
+        }
+      });
+
+      stage.addEventListener("pointermove", (e) => {
+        if (!dragging || e.pointerId !== pointerId) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!axisLocked) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          axisLocked = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+        }
+
+        if (axisLocked === "y") return;
+        lastDx = dx;
+        const w = stage.clientWidth || 600;
+        const pct = (-1 + dx / w) * 100;
+        track.style.transform = `translate3d(${pct.toFixed(3)}%, 0, 0)`;
+      });
+
+      const endDrag = (e) => {
+        if (!dragging || (e && e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+        dragging = false;
+        stage.classList.remove("is-dragging");
+        try {
+          if (pointerId !== null && stage.hasPointerCapture(pointerId)) {
+            stage.releasePointerCapture(pointerId);
+          }
+        } catch {
+          // Ignore
+        }
+        pointerId = null;
+
+        const elapsed = Math.max(1, performance.now() - startTime);
+        const velocity = lastDx / elapsed; // px per ms
+        const stageW = stage.clientWidth || 600;
+        const threshold = Math.min(70, stageW * 0.14);
+
+        if (axisLocked === "x" && (lastDx < -threshold || (lastDx < -20 && velocity < -0.35))) {
+          slideLightboxBy(1);
+        } else if (axisLocked === "x" && (lastDx > threshold || (lastDx > 20 && velocity > 0.35))) {
+          slideLightboxBy(-1);
+        } else {
+          track.style.transition = "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)";
+          track.style.transform = "translate3d(-100%, 0, 0)";
+        }
+      };
+
+      stage.addEventListener("pointerup", endDrag);
+      stage.addEventListener("pointercancel", endDrag);
+
+      // Laptop two-finger trackpad horizontal swipe support
+      let wheelCooldown = 0;
+      stage.addEventListener(
+        "wheel",
+        (e) => {
+          const modal = $("#lightbox");
+          if (!modal || modal.hidden || lbAnimating) return;
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 20) {
+            e.preventDefault();
+            const now = performance.now();
+            if (now - wheelCooldown < 420) return;
+            wheelCooldown = now;
+            slideLightboxBy(e.deltaX > 0 ? 1 : -1);
+          }
+        },
+        { passive: false }
+      );
+    }
+
+    // Draggable & Clickable Thumbnail Filmstrip
+    const strip = $("#lbFilmstrip");
+    if (strip) {
+      let stripDown = false;
+      let stripMoved = false;
+      let stripStartX = 0;
+      let stripScrollLeft = 0;
+
+      strip.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        stripDown = true;
+        stripMoved = false;
+        stripStartX = e.clientX;
+        stripScrollLeft = strip.scrollLeft;
+        strip.classList.add("is-dragging");
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!stripDown) return;
+        const dx = e.clientX - stripStartX;
+        if (Math.abs(dx) > 6) stripMoved = true;
+        if (stripMoved) {
+          strip.scrollLeft = stripScrollLeft - dx;
+        }
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!stripDown) return;
+        stripDown = false;
+        strip.classList.remove("is-dragging");
+      });
+
+      strip.addEventListener("click", (e) => {
+        if (stripMoved) {
+          stripMoved = false;
+          return;
+        }
+        const thumb = e.target.closest(".lb-thumb");
+        if (!thumb || lbAnimating) return;
+        const targetIdx = Number(thumb.getAttribute("data-lb-idx"));
+        if (!Number.isNaN(targetIdx) && targetIdx !== state.lbIndex) {
+          state.lbIndex = targetIdx;
+          renderLightboxSlide();
+        }
+      });
+    }
 
     document.addEventListener("keydown", (e) => {
       const modal = $("#lightbox");
       if (!modal || modal.hidden) return;
       if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") {
-        state.lbIndex = (state.lbIndex - 1 + state.filteredItems.length) % state.filteredItems.length;
-        renderLightboxSlide();
-      }
-      if (e.key === "ArrowRight") {
-        state.lbIndex = (state.lbIndex + 1) % state.filteredItems.length;
-        renderLightboxSlide();
-      }
+      if (e.key === "ArrowLeft") slideLightboxBy(-1);
+      if (e.key === "ArrowRight") slideLightboxBy(1);
     });
   }
 
